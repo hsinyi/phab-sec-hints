@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Phabricator Security Hints",
+  "version": "0.1.0",
+  "description": "Shows Bugzilla security ratings (sec-high, sec-critical, …) and security hints on Mozilla Phabricator revisions and revision lists.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "phab-sec-hints@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://phabricator.services.mozilla.com/*",
+    "https://bugzilla.mozilla.org/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://phabricator.services.mozilla.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html"
+  }
+}
